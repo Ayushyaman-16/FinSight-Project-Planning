@@ -5,324 +5,1090 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>FinSight - Personal Finance Management</title>
+    <title>FinSight - Smart Finance Management</title>
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+    <link rel="stylesheet" href="/css/home.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
+    <div id="loader">
+    <div class="spinner"></div>
+</div>
 
-    <!-- Navbar Start -->
+    <!-- ===========================
+            Navbar
+    ============================ -->
 
-    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <a class="navbar-brand fw-bold text-white" href="/">
+                <i class="fa-solid fa-wallet text-info"></i>
+                FinSight
+            </a>
 
-    <div class="container">
+            <button class="navbar-toggler bg-light"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
 
-        <a class="navbar-brand fw-bold" href="/">
-            💰 FinSight
-        </a>
+                <span class="navbar-toggler-icon"></span>
 
-        <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNav">
+            </button>
 
-            <span class="navbar-toggler-icon"></span>
+            <div class="collapse navbar-collapse" id="navbarMenu">
 
-        </button>
+                <ul class="navbar-nav ms-auto align-items-lg-center">
 
-        <div class="collapse navbar-collapse" id="navbarNav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
 
-            <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
 
-                <li class="nav-item">
-                    <a class="nav-link active" href="/">Home</a>
-                </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dashboard">Dashboard</a>
+                    </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="#features">Features</a>
-                </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Reviews</a>
+                    </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="#about">About</a>
-                </li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="/login" class="btn btn-outline-light px-4">
+                            Login
+                        </a>
+                    </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="#contact">Contact</a>
-                </li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="/register" class="btn btn-info text-dark px-4 fw-semibold">
+                            Get Started
+                        </a>
+                    </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="/login">Login</a>
-                </li>
+                </ul>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="/register">Register</a>
-                </li>
+            </div>
 
-            </ul>
+        </div>
+    </nav>
+
+    <!-- ===========================
+            Hero Section
+    ============================ -->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <!-- Left -->
+
+                <div class="col-lg-6">
+
+                    <span class="hero-badge">
+
+                        🚀 Smart Personal Finance Platform
+
+                    </span>
+
+                    <h1 class="hero-title mt-4">
+
+                        Take Full Control Of
+
+                        <span>
+
+                            Your Money
+
+                        </span>
+
+                    </h1>
+
+                    <p class="hero-description mt-4">
+
+                        Track your income, expenses, savings and financial
+                        reports from one secure dashboard.
+
+                        Built for students, professionals,
+                        freelancers and businesses.
+
+                    </p>
+
+                    <div class="hero-buttons mt-5">
+
+                        <a href="/register"
+                            class="btn btn-info btn-lg text-dark fw-bold me-3">
+
+                            Start Free
+
+                        </a>
+
+                        <a href="/login"
+                            class="btn btn-outline-light btn-lg">
+
+                            Login
+
+                        </a>
+
+                    </div>
+
+                    <div class="row hero-stats mt-5">
+
+                        <div class="col-4">
+
+                            <h3>12K+</h3>
+
+                            <p>Happy Users</p>
+
+                        </div>
+
+                        <div class="col-4">
+
+                            <h3>₹8Cr+</h3>
+
+                            <p>Transactions</p>
+
+                        </div>
+
+                        <div class="col-4">
+
+                            <h3>99.9%</h3>
+
+                            <p>Secure</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Right Side will continue in Part 1B -->
+                                 <!-- Right -->
+
+                <div class="col-lg-6 mt-5 mt-lg-0">
+
+                    <div class="dashboard-preview">
+
+                        <div class="dashboard-header">
+
+                            <h5>
+                                <i class="fa-solid fa-chart-line text-info"></i>
+                                Financial Dashboard
+                            </h5>
+
+                            <span class="badge bg-success">
+                                Live
+                            </span>
+
+                        </div>
+
+                        <div class="balance-card mt-4">
+
+                            <small>Total Balance</small>
+
+                            <h2>₹ 28,540</h2>
+
+                            <p class="text-success mb-0">
+
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+
+                                +15% This Month
+
+                            </p>
+
+                        </div>
+
+                        <div class="row mt-4">
+
+                            <div class="col-6">
+
+                                <div class="mini-card income">
+
+                                    <i class="fa-solid fa-circle-dollar-to-slot"></i>
+
+                                    <h6 class="mt-3">Income</h6>
+
+                                    <h4>₹45,000</h4>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-6">
+
+                                <div class="mini-card expense">
+
+                                    <i class="fa-solid fa-credit-card"></i>
+
+                                    <h6 class="mt-3">Expense</h6>
+
+                                    <h4>₹16,460</h4>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="transaction-card mt-4">
+
+                            <h6 class="mb-3">
+
+                                Recent Transactions
+
+                            </h6>
+
+                            <div class="transaction-item">
+
+                                <span>Salary</span>
+
+                                <span class="text-success">
+
+                                    +₹45,000
+
+                                </span>
+
+                            </div>
+
+                            <div class="transaction-item">
+
+                                <span>Rent</span>
+
+                                <span class="text-danger">
+
+                                    -₹6,000
+
+                                </span>
+
+                            </div>
+
+                            <div class="transaction-item">
+
+                                <span>Food</span>
+
+                                <span class="text-danger">
+
+                                    -₹1,200
+
+                                </span>
+
+                            </div>
+
+                            <div class="transaction-item">
+
+                                <span>Shopping</span>
+
+                                <span class="text-danger">
+
+                                    -₹850
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
 
-    </div>
+    </section>
 
-</nav>
+    <!-- ===================================
+            Perfect For Section
+    ==================================== -->
 
-<!-- Navbar End -->
+    <section class="perfect-for py-5">
 
-    <!-- Navbar End -->
+        <div class="container">
 
+            <div class="text-center mb-5">
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+                <h2 class="fw-bold">
 
+                    Perfect For Everyone
+
+                </h2>
+
+                <p class="text-secondary">
+
+                    Whether you're managing personal expenses or business finances.
+
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-3">
+
+                    <div class="audience-card">
+
+                        <i class="fa-solid fa-user-graduate"></i>
+
+                        <h5 class="mt-3">
+
+                            Students
+
+                        </h5>
+
+                        <p>
+
+                            Track pocket money, hostel expenses and savings.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="audience-card">
+
+                        <i class="fa-solid fa-briefcase"></i>
+
+                        <h5 class="mt-3">
+
+                            Professionals
+
+                        </h5>
+
+                        <p>
+
+                            Monitor salary, bills and monthly spending.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="audience-card">
+
+                        <i class="fa-solid fa-laptop-code"></i>
+
+                        <h5 class="mt-3">
+
+                            Freelancers
+
+                        </h5>
+
+                        <p>
+
+                            Manage client income and project payments.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="audience-card">
+
+                        <i class="fa-solid fa-building"></i>
+
+                        <h5 class="mt-3">
+
+                            Businesses
+
+                        </h5>
+
+                        <p>
+
+                            Keep business income, expenses and reports organized.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Features Section Starts Here -->
+         <!-- ===========================
+            Features Section
+    ============================ -->
+
+    <section id="features" class="features-section py-5">
+
+        <div class="container">
+
+            <!-- Feature 1 -->
+
+            <div class="row align-items-center feature-box mb-5">
+
+                <div class="col-lg-6">
+
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdq78yz3jaepmxuVZp_emOfHHG64xbAEckl6tZnnHBTg&s=10"
+                    class="img-fluid feature-img"
+                    alt="Income Tracking">
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <span class="feature-tag">
+
+                        Income Management
+
+                    </span>
+
+                    <h2 class="feature-title mt-3">
+
+                        Track Every Income With Ease
+
+                    </h2>
+
+                    <p class="feature-text">
+
+                        Record salary, freelance payments, business income,
+                        investments and every earning in one secure dashboard.
+
+                    </p>
+
+                    <ul class="feature-list">
+
+                        <li>
+                            <i class="fa-solid fa-circle-check text-info"></i>
+                            Salary Tracking
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check text-info"></i>
+                            Business Income
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check text-info"></i>
+                            Freelance Payments
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check text-info"></i>
+                            Monthly Summary
+                        </li>
+
+                    </ul>
+
+                    <a href="/register"
+                        class="btn btn-info text-dark fw-semibold px-4 mt-3">
+
+                        Learn More
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Feature 2 -->
+
+            <div class="row align-items-center feature-box flex-lg-row-reverse mb-5">
+
+                <div class="col-lg-6">
+
+                    <img src="https://i.pinimg.com/736x/1c/2c/10/1c2c100fa40ab6e79dc7e68f80bc4763.jpg"
+                        class="img-fluid feature-img"
+                        alt="Expense Tracking">
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <span class="feature-tag">
+
+                        Expense Tracking
+
+                    </span>
+
+                    <h2 class="feature-title mt-3">
+
+                        Control Your Daily Spending
+
+                    </h2>
+
+                    <p class="feature-text">
+
+                        Categorize every expense and understand exactly where
+                        your money goes every month.
+
+                    </p>
+
+                    <ul class="feature-list">
+
+                        <li>
+                            <i class="fa-solid fa-circle-check text-info"></i>
+                            Food & Travel
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check text-info"></i>
+                            Shopping
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check text-info"></i>
+                            Bills & Rent
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check text-info"></i>
+                            Budget Planning
+                        </li>
+
+                    </ul>
+
+                    <a href="/register"
+                        class="btn btn-info text-dark fw-semibold px-4 mt-3">
+
+                        Learn More
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Feature 3 -->
+
+            <div class="row align-items-center feature-box">
+
+                <div class="col-lg-6">
+
+                    <img src="https://i.pinimg.com/736x/82/28/59/82285979f11f5bded8baeb3f40aec9e1.jpg"
+                        class="img-fluid feature-img"
+                        alt="Analytics">
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <span class="feature-tag">
+
+                        Reports & Analytics
+
+                    </span>
+
+                    <h2 class="feature-title mt-3">
+
+                        Make Better Financial Decisions
+
+                    </h2>
+
+                    <p class="feature-text">
+
+                        Generate monthly reports, visualize income vs expenses
+                        and monitor savings with beautiful charts.
+
+                    </p>
+
+                    <ul class="feature-list">
+
+                        <li>
+                            <i class="fa-solid fa-circle-check text-info"></i>
+                            Monthly Reports
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check text-info"></i>
+                            Pie Charts
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check text-info"></i>
+                            Bar Charts
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check text-info"></i>
+                            Export Reports
+                        </li>
+
+                    </ul>
+
+                    <a href="/register"
+                        class="btn btn-info text-dark fw-semibold px-4 mt-3">
+
+                        Explore More
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Dashboard Preview Section Starts Here -->
+
+        <!-- ===========================
+            Dashboard Section
+    ============================ -->
+
+    <section id="dashboard" class="dashboard-section py-5">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <span class="feature-tag">
+                    Smart Dashboard
+                </span>
+
+                <h2 class="feature-title mt-3">
+
+                    Everything You Need In One Dashboard
+
+                </h2>
+
+                <p class="feature-text">
+
+                    View your income, expenses, balance and recent transactions
+                    from one beautiful interface.
+
+                </p>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-lg-12">
+
+                    <div class="dashboard-showcase">
+
+                        <div class="row">
+
+                            <div class="col-md-3">
+
+                                <div class="mini-card">
+
+                                    <h6>Total Balance</h6>
+
+                                    <h3 class="text-info">
+
+                                        ₹28,540
+
+                                    </h3>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <div class="mini-card">
+
+                                    <h6>Income</h6>
+
+                                    <h3 class="text-success">
+
+                                        ₹45,000
+
+                                    </h3>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <div class="mini-card">
+
+                                    <h6>Expense</h6>
+
+                                    <h3 class="text-danger">
+
+                                        ₹16,460
+
+                                    </h3>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <div class="mini-card">
+
+                                    <h6>Savings</h6>
+
+                                    <h3 class="text-warning">
+
+                                        ₹28,540
+
+                                    </h3>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h5>
+
+                            Recent Transactions
+
+                        </h5>
+
+                        <table class="table table-dark table-hover mt-4">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Category</th>
+
+                                    <th>Date</th>
+
+                                    <th>Amount</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>Salary</td>
+
+                                    <td>01 July</td>
+
+                                    <td class="text-success">
+
+                                        +₹45,000
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>Rent</td>
+
+                                    <td>05 July</td>
+
+                                    <td class="text-danger">
+
+                                        -₹6,000
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>Food</td>
+
+                                    <td>08 July</td>
+
+                                    <td class="text-danger">
+
+                                        -₹1,250
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>Shopping</td>
+
+                                    <td>12 July</td>
+
+                                    <td class="text-danger">
+
+                                        -₹850
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===========================
+            Call To Action
+    ============================ -->
+
+    <section class="cta-section py-5">
+
+        <div class="container text-center">
+
+            <h2 class="fw-bold">
+
+                Start Managing Your Money Today
+
+            </h2>
+
+            <p class="mt-3">
+
+                Join thousands of users using FinSight to manage their finances.
+
+            </p>
+
+            <a href="/register"
+
+                class="btn btn-info btn-lg text-dark fw-bold mt-3">
+
+                Create Free Account
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ===========================
+            Testimonials
+    ============================ -->
+
+    <section id="testimonials" class="py-5">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2 class="fw-bold">
+
+                    What Our Users Say
+
+                </h2>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4">
+
+                    <div class="feature-card">
+
+                        ⭐⭐⭐⭐⭐
+
+                        <p class="mt-3">
+
+                            FinSight made tracking my monthly expenses
+                            incredibly easy.
+
+                        </p>
+
+                        <h5>
+
+                            Rahul Sharma
+
+                        </h5>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="feature-card">
+
+                        ⭐⭐⭐⭐⭐
+
+                        <p class="mt-3">
+
+                            Clean dashboard and beautiful interface.
+
+                        </p>
+
+                        <h5>
+
+                            Priya Patil
+
+                        </h5>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="feature-card">
+
+                        ⭐⭐⭐⭐⭐
+
+                        <p class="mt-3">
+
+                            Perfect finance management application.
+
+                        </p>
+
+                        <h5>
+
+                            Amit Verma
+
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===========================
+            Footer
+    ============================ -->
+
+    <footer class="footer py-5">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-lg-4">
+
+                    <h3>
+
+                        <i class="fa-solid fa-wallet text-info"></i>
+
+                        FinSight
+
+                    </h3>
+
+                    <p class="mt-3">
+
+                        Smart Personal Finance Management System built using
+                        Node.js, Express and SQL Server.
+
+                    </p>
+
+                </div>
+
+                <div class="col-lg-2">
+
+                    <h5>
+
+                        Quick Links
+
+                    </h5>
+
+                    <ul class="list-unstyled">
+
+                        <li><a href="#">Home</a></li>
+
+                        <li><a href="#features">Features</a></li>
+
+                        <li><a href="#dashboard">Dashboard</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <h5>
+
+                        Contact
+
+                    </h5>
+
+                    <p>
+
+                        support@finsight.com
+
+                    </p>
+
+                    <p>
+
+                        Pune, Maharashtra
+
+                    </p>
+
+                </div>
+
+                <div class="col-lg-3 text-lg-end">
+
+                    <h5>
+
+                        Follow Us
+
+                    </h5>
+
+                    <i class="fab fa-facebook fa-2x me-3"></i>
+
+                    <i class="fab fa-linkedin fa-2x me-3"></i>
+
+                    <i class="fab fa-instagram fa-2x me-3"></i>
+
+                    <i class="fab fa-github fa-2x"></i>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="text-center">
+
+                © 2026 FinSight. All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+   <script>
+window.addEventListener("load", function () {
+
+    setTimeout(function () {
+
+        document.getElementById("loader").style.display = "none";
+
+    }, 800);
+
+});
+</script>
+   
 </body>
 
 </html>
-<!-- Hero Section Start -->
-
-<section class="hero">
-
-    <div class="container">
-
-        <div class="row align-items-center">
-
-            <div class="col-lg-6">
-
-                <h1 class="display-4 fw-bold">
-                    Manage Your Money Smarter
-                </h1>
-
-                <p class="lead mt-3">
-                    Track your Income, Expenses, Budget and Savings
-                    in one secure place.
-                </p>
-
-                <button class="btn btn-primary btn-lg mt-3">
-                    Get Started
-                </button>
-
-                <button class="btn btn-outline-primary btn-lg mt-3 ms-2">
-                    Learn More
-                </button>
-
-            </div>
-
-            <div class="col-lg-6 text-center">
-
-                <img
-                    src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700"
-                    class="img-fluid rounded shadow"
-                    alt="Finance">
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- Hero Section End -->
-
-<!-- Features Section Start -->
-
-<section class="py-5 bg-light">
-
-    <div class="container">
-
-        <h2 class="text-center mb-5 fw-bold">
-            Our Features
-        </h2>
-
-        <div class="row">
-
-            <div class="col-md-4">
-
-                <div class="card shadow p-3 mb-4">
-
-                    <div class="card-body text-center">
-
-                        <h3>💰</h3>
-
-                        <h4>Total Income</h4>
-
-                        <p>
-                            Track all your monthly and yearly income.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="card shadow p-3 mb-4">
-
-                    <div class="card-body text-center">
-
-                        <h3>💸</h3>
-
-                        <h4>Expenses</h4>
-
-                        <p>
-                            Manage and monitor your daily expenses.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="card shadow p-3 mb-4">
-
-                    <div class="card-body text-center">
-
-                        <h3>📊</h3>
-
-                        <h4>Reports</h4>
-
-                        <p>
-                            View Monthly and Yearly Financial Reports.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- Features Section End -->
-
-<!-- About Section Start -->
-
-<section class="py-5">
-
-    <div class="container">
-
-        <div class="row align-items-center">
-
-            <div class="col-lg-6">
-
-                <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=700"
-                     class="img-fluid rounded shadow"
-                     alt="About">
-
-            </div>
-
-            <div class="col-lg-6">
-
-                <h2 class="fw-bold mb-4">
-                    About FinSight
-                </h2>
-
-                <p class="lead">
-
-                    FinSight helps you manage your income,
-                    expenses, savings and budget in one secure platform.
-
-                </p>
-
-                <p>
-
-                    Track your finances, analyze spending,
-                    create budgets and achieve your savings goals
-                    with an easy-to-use dashboard.
-
-                </p>
-
-                <button class="btn btn-primary mt-3">
-
-                    Read More
-
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- About Section End -->
-
-<!-- Contact Section Start -->
-
-<section class="py-5 bg-light">
-
-    <div class="container">
-
-        <h2 class="text-center fw-bold mb-5">
-            Contact Us
-        </h2>
-
-        <div class="row">
-
-            <div class="col-lg-6">
-
-                <input type="text" class="form-control mb-3" placeholder="Enter Your Name">
-
-                <input type="email" class="form-control mb-3" placeholder="Enter Your Email">
-
-                <textarea class="form-control mb-3" rows="5" placeholder="Enter Your Message"></textarea>
-
-                <button class="btn btn-primary">
-                    Send Message
-                </button>
-
-            </div>
-
-            <div class="col-lg-6">
-
-                <h4>FinSight</h4>
-
-                <p>📍 Pune, Maharashtra</p>
-
-                <p>📞 +91 9876543210</p>
-
-                <p>📧 support@finsight.com</p>
-
-                <p>
-                    Manage your money smarter with FinSight.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- Contact Section End -->
-
-<!-- Footer Start -->
-
-<footer class="bg-dark text-white text-center p-4">
-
-    <h5>FinSight</h5>
-
-    <p>
-        © 2026 FinSight. All Rights Reserved.
-    </p>
-
-</footer>
-
-<!-- Footer End -->

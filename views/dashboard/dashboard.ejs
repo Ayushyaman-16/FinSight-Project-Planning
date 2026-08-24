@@ -13,7 +13,6 @@
 <body class="bg-light">
 
 <!-- Navbar -->
-
 <nav class="navbar navbar-dark bg-primary">
     <div class="container-fluid">
 
@@ -21,7 +20,7 @@
             💰 FinSight Dashboard
         </a>
 
-        <a href="/" class="btn btn-light">
+        <a href="/logout" class="btn btn-light">
             Logout
         </a>
 
@@ -31,14 +30,15 @@
 <div class="container mt-4">
 
     <!-- Summary Cards -->
-
     <div class="row">
 
         <div class="col-md-4">
             <div class="card shadow border-0 text-center">
                 <div class="card-body">
                     <h5>Total Income</h5>
-                    <h2 class="text-success">₹0</h2>
+                    <h2 class="text-success">
+                        ₹<%= totalIncome %>
+                    </h2>
                 </div>
             </div>
         </div>
@@ -47,28 +47,268 @@
             <div class="card shadow border-0 text-center">
                 <div class="card-body">
                     <h5>Total Expense</h5>
-                    <h2 class="text-danger">₹0</h2>
+                    <h2 class="text-danger">
+                        ₹<%= totalExpense %>
+                    </h2>
                 </div>
             </div>
         </div>
-
+                            
         <div class="col-md-4">
-            <div class="card shadow border-0 text-center">
-                <div class="card-body">
-                    <h5>Balance</h5>
-                    <h2 class="text-primary">₹0</h2>
+    <div class="card shadow border-0 text-center">
+        <div class="card-body">
+            <h5>Balance</h5>
+            <h2 class="text-primary">
+                ₹<%= balance %>
+            </h2>
+        </div>
+    </div>
+</div>
+                            <h2 class="text-primary">
+                        
+                    </h2>
                 </div>
             </div>
         </div>
 
     </div>
 
-    <!-- Forms -->
 
+
+    <!-- Budget Planner -->
+<div class="row mt-4">
+
+    <div class="col-md-12">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-warning">
+                <h4 class="mb-0">
+
+    💰 Budget Planner
+
+    <small class="float-end text-dark">
+
+        <script>
+
+            document.write(
+                new Date().toLocaleString(
+                    "default",
+                    {
+                        month: "long",
+                        year: "numeric"
+                    }
+                )
+            );
+
+        </script>
+
+    </small>
+
+</h4>
+            </div>
+
+            <div class="card-body">
+
+                <form action="/set-budget" method="POST">
+
+                    <div class="row">
+
+                        <div class="col-md-4">
+                            <input
+                                type="number"
+                                name="budget"
+                                class="form-control"
+                                placeholder="Enter Monthly Budget"
+                                required>
+                        </div>
+
+                        <div class="col-md-2">
+                            <button class="btn btn-warning w-100">
+                                Save Budget
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+
+                <hr>
+
+                <div class="row text-center mt-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h5 class="text-muted">
+                    💰 Monthly Budget
+                </h5>
+
+                <h2 class="text-primary">
+                    ₹<%= monthlyBudget %>
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h5 class="text-muted">
+                    💸 Budget Used
+                </h5>
+
+                <h2 class="text-danger">
+                    ₹<%= totalExpense %>
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h5 class="text-muted">
+                    💵 Remaining
+                </h5>
+
+                <h2 class="text-success">
+                    <h1 class="fw-bold text-success">
+
+                  ₹<%= remainingBudget %>
+
+                 </h1>
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="text-end mb-2">
+
+    <span class="badge bg-dark">
+
+        Budget Used
+
+        <%= budgetUsedPercent %>%
+
+    </span>
+
+</div>
+
+                <div class="progress mt-3" style="height:25px;">
+
+                    <div
+                        <div
+    class="progress-bar
+
+    <% if(budgetUsedPercent<=50){ %>
+
+        bg-success
+
+    <% } else if(budgetUsedPercent<=80){ %>
+
+        bg-warning
+
+    <% } else { %>
+
+        bg-danger
+
+    <% } %>
+
+    "
+
+    role="progressbar"
+
+    style="width:<%= budgetUsedPercent %>%">
+
+    <%= budgetUsedPercent %>%
+
+</div>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-4 text-center">
+
+    <% if (budgetUsedPercent >= 90) { %>
+
+        <div class="alert alert-danger">
+
+            🚨 <strong>Warning!</strong><br>
+
+            You have used
+            <strong><%= budgetUsedPercent %>%</strong>
+            of your monthly budget.
+
+        </div>
+
+    <% } else if (budgetUsedPercent >= 70) { %>
+
+        <div class="alert alert-warning">
+
+            ⚠️ <strong>Be Careful!</strong><br>
+
+            You have already used
+            <strong><%= budgetUsedPercent %>%</strong>
+            of your budget.
+
+        </div>
+
+    <% } else { %>
+
+        <div class="alert alert-success">
+
+            ✅ Great! You are managing your budget well.
+
+        </div>
+
+    <% } %>
+
+</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-6 mx-auto">
+
+
+    </div>
+
+</div>
+
+    <!-- Forms -->
     <div class="row mt-5">
 
         <!-- Income -->
-
         <div class="col-md-6">
 
             <div class="card shadow p-4">
@@ -96,9 +336,7 @@
                     <button
                         type="submit"
                         class="btn btn-success w-100">
-
                         Add Income
-
                     </button>
 
                 </form>
@@ -108,7 +346,6 @@
         </div>
 
         <!-- Expense -->
-
         <div class="col-md-6">
 
             <div class="card shadow p-4">
@@ -116,8 +353,7 @@
                 <h3 class="text-center mb-4">
                     Add Expense
                 </h3>
-
-                <form action="/add-expense" method="POST">
+                                <form action="/add-expense" method="POST">
 
                     <input
                         type="text"
@@ -125,6 +361,23 @@
                         class="form-control mb-3"
                         placeholder="Expense Name"
                         required>
+
+                    <select
+                        name="category"
+                        class="form-select mb-3"
+                        required>
+
+                        <option value="">Select Category</option>
+                        <option value="Food">🍔 Food</option>
+                        <option value="Travel">🚗 Travel</option>
+                        <option value="Shopping">🛍 Shopping</option>
+                        <option value="Bills">💡 Bills</option>
+                        <option value="Health">🏥 Health</option>
+                        <option value="Entertainment">🎬 Entertainment</option>
+                        <option value="Education">📚 Education</option>
+                        <option value="Others">📦 Others</option>
+
+                    </select>
 
                     <input
                         type="number"
@@ -136,9 +389,7 @@
                     <button
                         type="submit"
                         class="btn btn-danger w-100">
-
                         Add Expense
-
                     </button>
 
                 </form>
@@ -149,49 +400,131 @@
 
     </div>
 
-</div>
-</div>
+    <hr class="mt-5">
 
-<hr class="mt-5">
+    <!-- History Tables -->
+    <div class="row">
 
-<div class="row">
+        <!-- Income History -->
+        <div class="col-md-6">
 
-    <div class="col-md-6">
+            <div class="card shadow">
+                                <div class="card-header bg-success text-white">
+                    Income History
+                </div>
 
-        <div class="card shadow">
+                <div class="card-body">
 
-            <div class="card-header bg-success text-white">
-                Income History
+                    <table class="table table-bordered">
+
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <% income.forEach(function(item){ %>
+
+                            <tr>
+
+                                <td><%= item.Source %></td>
+
+                                <td>₹<%= item.Amount %></td>
+
+                                <td>
+
+                                    <a href="/edit-income/<%= item.IncomeID %>"
+                                       class="btn btn-warning btn-sm me-1">
+                                        Edit
+                                    </a>
+
+                                    <a href="/delete-income/<%= item.IncomeID %>"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Delete this income?')">
+                                        Delete
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
             </div>
 
-            <div class="card-body">
+        </div>
 
-                <table class="table table-bordered">
+        <!-- Expense History -->
+        <div class="col-md-6">
 
-                    <thead>
-                        <tr>
-                            <th>Source</th>
-                            <th>Amount</th>
-                        </tr>
-                    </thead>
+            <div class="card shadow">
 
-                    <<tbody>
+                <div class="card-header bg-danger text-white">
+                    Expense History
+                </div>
+                                <div class="card-body">
 
-<% income.forEach(function(item){ %>
+                    <table class="table table-bordered">
 
-<tr>
+                        <thead>
+                            <tr>
+                                <th>Expense</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
 
-    <td><%= item.Source %></td>
+                        <tbody>
 
-    <td>₹<%= item.Amount %></td>
+                        <% expense.forEach(function(item){ %>
 
-</tr>
+                            <tr>
 
-<% }) %>
+                                <td><%= item.ExpenseName %></td>
 
-</tbody>
+                                <td>
+                                    <span class="badge bg-primary">
+                                        <%= item.Category %>
+                                    </span>
+                                </td>
 
-                </table>
+                                <td>₹<%= item.Amount %></td>
+
+                                <td>
+
+                                    <a href="/edit-expense/<%= item.ExpenseID %>"
+                                       class="btn btn-warning btn-sm">
+                                        Edit
+                                    </a>
+
+                                    <a href="/delete-expense/<%= item.ExpenseID %>"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Delete this expense?')">
+                                        Delete
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
 
             </div>
 
@@ -199,59 +532,236 @@
 
     </div>
 
-    <div class="col-md-6">
-
-        <div class="card shadow">
-
-            <div class="card-header bg-danger text-white">
-                Expense History
-            </div>
-
-            <div class="card-body">
-
-                <table class="table table-bordered">
-
-                    <thead>
-                        <tr>
-                            <th>Expense</th>
-                            <th>Amount</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="expenseTable">
-<tbody>
-
-<% expense.forEach(function(item){ %>
-
-<tr>
-
-    <td><%= item.ExpenseName %></td>
-
-    <td>₹<%= item.Amount %></td>
-
-</tr>
-
-<% }) %>
-
-</tbody>
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
 </div>
 
+<hr class="my-5">
+
+<!-- Monthly Income vs Expense Chart -->
+<div class="card shadow mt-5">
+    <div class="card-header bg-dark text-white">
+        <h4 class="mb-0">📊 Monthly Income vs Expense</h4>
+    </div>
+        <div class="card-body" style="height:350px;">
+        <canvas id="financeChart"></canvas>
+    </div>
+</div>
+
+<!-- Expense Category Pie Chart -->
+<div class="card shadow mt-5">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">🥧 Expense Category Distribution</h4>
+    </div>
+
+    <div class="card-body" style="height:350px;">
+        <canvas id="categoryChart"></canvas>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end mt-5 mb-3">
+
+    <a href="/export-pdf"
+       class="btn btn-danger">
+
+        📄 Export PDF
+
+    </a>
+
+</div>
+<h3 class="mt-5">Recent Transactions</h3>
+
+<table class="table table-bordered table-striped mt-3">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Name</th>
+            <th>Amount (₹)</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    <% if (transactions.length > 0) { %>
+
+        <% transactions.forEach(function(item){ %>
+
+            <tr>
+
+                <td>
+                    <%= item.Date
+                        ? new Date(item.Date).toLocaleDateString()
+                        : "-" %>
+                </td>
+
+                <td>
+                                        <% if(item.Type==="Income"){ %>
+                        <span class="badge bg-success">Income</span>
+                    <% } else { %>
+                        <span class="badge bg-danger">Expense</span>
+                    <% } %>
+                </td>
+
+                <td><%= item.Name %></td>
+
+                <td>₹ <%= item.Amount %></td>
+
+            </tr>
+
+        <% }) %>
+
+    <% } else { %>
+
+        <tr>
+            <td colspan="4" class="text-center">
+                No Transactions Found
+            </td>
+        </tr>
+
+    <% } %>
+
+    </tbody>
+
+</table>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const incomeData = <%- JSON.stringify(monthlyIncomeData) %>;
+const expenseData = <%- JSON.stringify(monthlyExpenseData) %>;
+const categoryData = <%- JSON.stringify(categoryData) %>;
+
+const months = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+];
+
+const incomeMap = {};
+const expenseMap = {};
+
+incomeData.forEach(item => {
+    incomeMap[item.Month] = item.TotalIncome;
+});
+
+expenseData.forEach(item => {
+    expenseMap[item.Month] = item.TotalExpense;
+});
+
+const incomeValues = months.map(month => incomeMap[month] || 0);
+const expenseValues = months.map(month => expenseMap[month] || 0);
+
+// ==========================
+// Monthly Bar Chart
+// ==========================
+
+new Chart(document.getElementById("financeChart"), {
+
+    type: "bar",
+
+    data: {
+
+        labels: months,
+
+        datasets: [
+
+            {
+                label: "Income",
+                data: incomeValues,
+                backgroundColor: "#198754"
+            },
+
+            {
+                label: "Expense",
+                data: expenseValues,
+                backgroundColor: "#dc3545"
+            }
+
+        ]
+
+    },
+
+    options: {
+
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            title: {
+                display: true,
+                text: "Monthly Income vs Expense Analytics"
+            }
+
+        },
+
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+
+    }
+
+});
+
+// ==========================
+// Expense Category Pie Chart
+// ==========================
+
+new Chart(document.getElementById("categoryChart"), {
+
+    type: "pie",
+
+    data: {
+
+        labels: categoryData.map(item => item.Category),
+
+        datasets: [{
+
+            data: categoryData.map(item => item.Total),
+
+            backgroundColor: [
+                "#0d6efd",
+                "#198754",
+                "#ffc107",
+                "#dc3545",
+                "#6f42c1",
+                "#20c997",
+                "#fd7e14",
+                "#6c757d"
+            ]
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            title: {
+                display: true,
+                text: "Expense Category Distribution"
+            },
+
+            legend: {
+                position: "bottom"
+            }
+
+        }
+
+    }
+
+});
+
+</script>
 
 </body>
 </html>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
